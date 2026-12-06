@@ -43,6 +43,13 @@ function validatePitch(text: string): void {
       throw new Error(`line ${i + 1} must start with ${label}`);
     }
   });
+  // The brief asks for a one-sentence hook: line 2 must carry exactly
+  // one sentence (one full stop, at its end) so the pitch cannot smuggle
+  // in a second hook sentence.
+  const hook = lines[1];
+  if ((hook.match(/\./g) ?? []).length !== 1 || !hook.endsWith(".")) {
+    throw new Error("hook line must be exactly one sentence");
+  }
 }
 
 validatePitch(TEXT);
